@@ -16,7 +16,7 @@ class VideoFactory extends Factory
         return [
             'title' => $this->faker->sentence(),
             'slug' => $this->faker->slug(),
-            'thumbnail' => 'thumbnail-videos/default-thumbnail-video' . rand(1, 3) . '.jpeg',
+            'thumbnail' => 'thumbnail-videos/default-thumbnail-video-' . rand(1, 3) . '.png',
             'source' => 'upload',
             'video' => 'videos/default-video.mp4',
             'yt_link' => '',

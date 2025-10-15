@@ -16,7 +16,7 @@ class EbookFactory extends Factory
         return [
             'title' => $this->faker->sentence(),
             'slug' => $this->faker->slug(),
-            'image' => 'ebook-images/default-ebook-image' . rand(1, 5) . '.jpeg',
+            'image' => 'ebook-images/default-ebook-image-' . rand(1, 5) . '.jpg',
             'category_id' => rand(1, 4),
             'ebook' => 'ebook-files/default-ebook-file.pdf',
             'type' => 'application/pdf',

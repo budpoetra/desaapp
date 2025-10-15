@@ -20,7 +20,7 @@ class AdvertisementFactory extends Factory
             'type' => $this->faker->randomElement(['primary', 'seccondary']),
             'target' => $this->faker->boolean(),
             'url' => $this->faker->url(),
-            'advertisement' => 'ad-banners/default-ads-banner' . rand(1, 5) . '.gif'
+            'advertisement' => 'ad-banners/default-ad-banners-' . rand(1, 5) . '.gif'
         ];
     }
 }

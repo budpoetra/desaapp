@@ -19,7 +19,7 @@ class UserFactory extends Factory
             'email' => $this->faker->unique()->safeEmail(),
             'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
             'role' => 'author',
-            'image' => 'user-images/default-user-image.jpg',
+            'image' => 'user-images/default-user-image.png',
             'name' => $this->faker->name(),
             'phone_number' => $this->faker->phoneNumber(),
             'ttl' => $this->faker->dateTimeBetween('1990-01-01', '2012-12-31')->format('Y-m-d'),

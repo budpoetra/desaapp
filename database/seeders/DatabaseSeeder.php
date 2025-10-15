@@ -25,14 +25,13 @@ class DatabaseSeeder extends Seeder
         User::create([
             'username' => 'admin',
             'email' => 'desaapp.com@gmail.com',
-            'password' =>
-            '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
+            'password' => '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', // password
             'role' => 'admin',
-            'image' => 'user-images/default-user-image.jpg',
+            'image' => 'user-images/default-admin-image.png',
             'name' => 'Admin',
             'phone_number' => '081234567890',
             'ttl' => '2023-01-01',
-            'gender' => '-',
+            'gender' => 'male',
             'job' => 'Admin Desa',
             'status' => 1,
         ]);

@@ -18,7 +18,7 @@ class ContentSeeder extends Seeder
             'title' => 'Universitas Harapan Medan',
             'slug' => 'universitas-harapan-medan',
             'body' => '<p>Universitas Harapan Medan adalah universitas swasta di Medan, Sumatera Utara, Indonesia. Universitas ini didirikan pada tahun 2001 oleh Yayasan Pendidikan Harapan Medan. Universitas ini memiliki 4 fakultas.<p>',
-            'image' => 'content-images/default-content-image.png',
+            'image' => 'content-images/default-content-image.jpg',
         ]);
     }
 }

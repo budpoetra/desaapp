@@ -19,55 +19,6 @@
     @include('layouts.advertisements.primary-ad')
   @endif
 
-  @if ($isPopularVideos->count() > 0)
-    <section class="whats-news-area gray-bg mt-20 pt-10">
-      <div class="container">
-        <div class="row">
-          <div class="col-lg-12">
-            <div class="row d-flex justify-content-between">
-              <div class="col-lg-6 col-md-6">
-                <div class="section-tittle mb-30">
-                  <h3>Most Popular Videos :</h3>
-                </div>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-12">
-                <!-- Nav Card -->
-                <div class="tab-content" id="nav-tabContent">
-                  <!-- card one -->
-                  <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
-                    <div class="whats-news-caption">
-                      <div class="row">
-                        @foreach ($isPopularVideos as $popularVideo)
-                          <div class="col-lg-4 col-md-4">
-                            <div class="single-what-news mb-100">
-                              <div class="what-img">
-                                <img src="{{ asset('storage/' . $popularVideo->thumbnail) }}" alt="">
-                              </div>
-                              <div class="what-cap">
-                                <a href="/videos?user={{ $popularVideo->user->username }}"><span
-                                    class="color{{ rand(1, 4) }}">{{ $popularVideo->user->name }}</span></a>
-                                <h4><a
-                                    href="/videos/{{ $popularVideo->slug }}">{{ Str::limit($popularVideo->title, 40, '...') }}</a>
-                                </h4>
-                              </div>
-                            </div>
-                          </div>
-                        @endforeach
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- End Nav Card -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  @endif
-
   <!-- Trending Area Start -->
   @if ($posts->count() > 0)
     <div class="trending-area fix">
@@ -182,40 +133,53 @@
   <!-- End Weekly-News -->
 
   <!--  Recent Articles start -->
-  @if ($videos->count() >= 5)
-    <div class="recent-articles pt-20">
+  @if ($isPopularVideos->count() > 0)
+    <section class="whats-news-area mt-20 pt-10">
       <div class="container">
-        <div class="recent-wrapper">
-          <!-- section Tittle -->
-          <div class="row">
-            <div class="col-lg-12">
-              <div class="section-tittle mb-30">
-                <h3>Videos</h3>
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="row d-flex justify-content-between">
+              <div class="col-lg-6 col-md-6">
+                <div class="section-tittle mb-30">
+                  <h3>Most Popular Videos :</h3>
+                </div>
               </div>
             </div>
-          </div>
-          <div class="row">
-            <div class="col-12">
-              <div class="recent-active dot-style d-flex">
-                @foreach ($videos as $video)
-                  <div class="single-recent mb-100">
-                    <div class="what-img">
-                      <img src="{{ asset('storage/' . $video->thumbnail) }}" alt="" />
-                    </div>
-                    <div class="what-cap">
-                      <span class="color{{ rand(1, 4) }}">{{ $video->user->name }}</span>
-                      <h4>
-                        <a href="videos/{{ $video->slug }}">{{ $video->title }}</a>
-                      </h4>
+            <div class="row">
+              <div class="col-12">
+                <!-- Nav Card -->
+                <div class="tab-content" id="nav-tabContent">
+                  <!-- card one -->
+                  <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                    <div class="whats-news-caption">
+                      <div class="row">
+                        @foreach ($isPopularVideos as $popularVideo)
+                          <div class="col-lg-4 col-md-4">
+                            <div class="single-what-news mb-100">
+                              <div class="what-img">
+                                <img src="{{ asset('storage/' . $popularVideo->thumbnail) }}" alt="">
+                              </div>
+                              <div class="what-cap">
+                                <a href="/videos?user={{ $popularVideo->user->username }}"><span
+                                    class="color{{ rand(1, 4) }}">{{ $popularVideo->user->name }}</span></a>
+                                <h4><a
+                                    href="/videos/{{ $popularVideo->slug }}">{{ Str::limit($popularVideo->title, 40, '...') }}</a>
+                                </h4>
+                              </div>
+                            </div>
+                          </div>
+                        @endforeach
+                      </div>
                     </div>
                   </div>
-                @endforeach
+                </div>
+                <!-- End Nav Card -->
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   @endif
   <!--Recent Articles End -->
 

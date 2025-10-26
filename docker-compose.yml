@@ -1,0 +1,68 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: C:/Users/Acer/Documents/Developments/PHP/desaapp
+      dockerfile: Dockerfile
+    container_name: desaapp
+    working_dir: /var/www/html
+    user: root
+    volumes:
+      - C:/Users/Acer/Documents/Developments/PHP/desaapp:/var/www/html
+    environment:
+      APP_ENV: local
+      APP_DEBUG: true
+      APP_URL: desaapp.test
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: db_desaapp
+      DB_USERNAME: user_desaapp
+      DB_PASSWORD: secret
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+    expose:
+      - "9000"
+    depends_on:
+      - mysql
+      - mailpit
+    command: bash -c "chmod -R 777 storage bootstrap/cache && php-fpm"
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx_desaapp
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - C:/Users/Acer/Documents/Developments/PHP/desaapp:/var/www/html
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_server
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: db_desaapp
+      MYSQL_USER: user_desaapp
+      MYSQL_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mailpit
+    restart: always
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+volumes:
+  mysql_data:
